@@ -49,6 +49,12 @@ export interface IAiConfig extends Document {
   isEnabled: boolean;
 }
 
+export interface INewsSubscription extends Document {
+  groupId: string;
+  subscribedBy?: string;
+  createdAt: Date;
+}
+
 const GroupSchema = new mongoose.Schema<IGroupData>({
   id: { type: String, unique: true, required: true },
   antilink: { type: Boolean, default: false },
@@ -89,10 +95,27 @@ const AiConfigSchema = new mongoose.Schema<IAiConfig>({
   isEnabled: { type: Boolean, default: true },
 });
 
+const NewsSubscriptionSchema = new mongoose.Schema<INewsSubscription>({
+  groupId: { type: String, unique: true, required: true },
+  subscribedBy: { type: String },
+  createdAt: { type: Date, default: Date.now },
+});
+
 const userData: Model<IUserData> = db1.model<IUserData>("UserData", UserSchema);
 const groupData: Model<IGroupData> = db1.model<IGroupData>("GroupData", GroupSchema);
 const systemData: Model<ISystemData> = db2.model<ISystemData>("SystemData", CoreSchema);
 const pluginData: Model<IPluginData> = db2.model<IPluginData>("PluginData", PluginSchema);
 const aiConfigData: Model<IAiConfig> = db2.model<IAiConfig>("AiConfigData", AiConfigSchema);
+const newsSubscriptionData: Model<INewsSubscription> = db2.model<INewsSubscription>(
+  "NewsSubscriptionData",
+  NewsSubscriptionSchema,
+);
 
-export { userData, groupData, systemData, pluginData, aiConfigData };
+export {
+  userData,
+  groupData,
+  systemData,
+  pluginData,
+  aiConfigData,
+  newsSubscriptionData,
+};
